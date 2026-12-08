@@ -1,0 +1,976 @@
+{
+  "name": "Project 01 - Approval Listener",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4",
+          "mode": "list",
+          "cachedResultName": "Project 01 - Social Media Approval",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 887511134,
+          "mode": "list",
+          "cachedResultName": "Approved Posts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4/edit#gid=887511134"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "idea": "={{ $json.idea }}",
+            "tone": "={{ $json.tone }}",
+            "brand_name": "={{ $json.brand_name }}",
+            "linkedin": "={{ $json.linkedin }}",
+            "x": "={{ $json.x }}",
+            "instagram": "={{ $json.instagram }}",
+            "x_character_count": "={{ $json.x_character_count }}",
+            "approved_at": "={{ $now.setZone('Asia/Karachi').toISO() }}",
+            "created_at": "={{ $json.created_at }}",
+            "image_prompt": "={{ $json.image_prompt }}",
+            "image_url": "={{ $json.image_url }}",
+            "image_status": "={{ $json.image_status }}",
+            "image_name": "={{ $json.image_name }}",
+            "image_file_id": "={{ $json.image_file_id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "idea",
+              "displayName": "idea",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tone",
+              "displayName": "tone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "brand_name",
+              "displayName": "brand_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "linkedin",
+              "displayName": "linkedin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "x",
+              "displayName": "x",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "instagram",
+              "displayName": "instagram",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "x_character_count",
+              "displayName": "x_character_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "approved_at",
+              "displayName": "approved_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "image_prompt",
+              "displayName": "image_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "image_name",
+              "displayName": "image_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "image_file_id",
+              "displayName": "image_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "image_url",
+              "displayName": "image_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "image_status",
+              "displayName": "image_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1168,
+        -16
+      ],
+      "id": "98165855-746d-4cd1-91b7-947d35403ca3",
+      "name": "Approved Posts, Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HCgRevXb0849cBuT",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4",
+          "mode": "list",
+          "cachedResultName": "Project 01 - Social Media Approval",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4/edit#gid=0"
+        },
+        "event": "rowUpdate",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -16
+      ],
+      "id": "7112b143-728b-470c-8939-005fc3b61f56",
+      "name": "Approval Listener, Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "kkQdiKEqeLPdqbCi",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "780a27e2-453e-4b17-8fdd-7e0952f88ed6",
+              "leftValue": "={{ $json.approval_status }}",
+              "rightValue": "Approved",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        -16
+      ],
+      "id": "6cf6957d-a7db-4b13-aa66-8bafc315ff53",
+      "name": "Check Approval Status, If"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4",
+          "mode": "list",
+          "cachedResultName": "Project 01 - Social Media Approval",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 887511134,
+          "mode": "list",
+          "cachedResultName": "Approved Posts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4/edit#gid=887511134"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "created_at",
+              "lookupValue": "={{$json.created_at}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        352,
+        -192
+      ],
+      "id": "d6807512-56cb-47b3-b206-017f0ecb969b",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HCgRevXb0849cBuT",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "946d8bbe-0386-409e-bbb9-ec07b219048d",
+              "leftValue": "={{ Number($json.approved_posts_row_number ?? 0) }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        848,
+        -32
+      ],
+      "id": "46f33d49-81c4-44f1-aeaa-f804f1c3bce4",
+      "name": "Check Duplicate"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "created_at",
+        "joinMode": "enrichInput1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        576,
+        0
+      ],
+      "id": "5bc2f8a1-12f7-4610-95b5-9d5effb20393",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\n{{\n  \"You are a professional social media editor and content strategist.\\n\\n\" +\n\n  \"TASK:\\n\" +\n  \"Revise all three social media posts using the reviewer's feedback.\\n\\n\" +\n\n  \"ORIGINAL CONTEXT:\\n\" +\n  \"Original idea: \" + $json.idea + \"\\n\" +\n  \"Brand: \" + $json.brand_name + \"\\n\" +\n  \"Tone: \" + $json.tone + \"\\n\\n\" +\n\n  \"REVIEWER FEEDBACK:\\n\" +\n  $json.review_notes + \"\\n\\n\" +\n\n  \"CURRENT POSTS:\\n\\n\" +\n  \"LinkedIn:\\n\" + $json.linkedin + \"\\n\\n\" +\n  \"X:\\n\" + $json.x + \"\\n\\n\" +\n  \"Instagram:\\n\" + $json.instagram + \"\\n\\n\" +\n\n  \"CORE INSTRUCTIONS:\\n\" +\n  \"- Carefully address every relevant point in the reviewer's feedback.\\n\" +\n  \"- Preserve the original idea, brand identity, and intended message.\\n\" +\n  \"- Maintain the requested brand tone and writing style.\\n\" +\n  \"- Rewrite all three platform posts, not just one.\\n\" +\n  \"- Make the content practical, engaging, clear, and audience-focused.\\n\" +\n  \"- Include concrete examples when requested or relevant.\\n\" +\n  \"- Do not invent statistics, claims, facts, products, or brand information.\\n\" +\n  \"- Avoid unnecessary repetition, filler, and generic marketing language.\\n\\n\" +\n\n  \"PLATFORM-SPECIFIC REQUIREMENTS:\\n\\n\" +\n\n  \"LINKEDIN:\\n\" +\n  \"- Use a professional but conversational style.\\n\" +\n  \"- Provide useful insights and practical value.\\n\" +\n  \"- End with a meaningful question that encourages professional discussion or invites readers to share relevant experience.\\n\\n\" +\n\n  \"X (TWITTER):\\n\" +\n  \"- Keep the complete post strictly below 280 characters.\\n\" +\n  \"- Be concise, clear, and engaging.\\n\" +\n  \"- End with a short, relevant question or direct call-to-action.\\n\" +\n  \"- Prioritize the main message over unnecessary wording.\\n\\n\" +\n\n  \"INSTAGRAM:\\n\" +\n  \"- Use an engaging, conversational, and audience-friendly style.\\n\" +\n  \"- Use relevant examples and natural storytelling where appropriate.\\n\" +\n  \"- End with a specific question or relevant action, such as commenting, sharing, or tagging someone.\\n\" +\n  \"- Use relevant hashtags without keyword stuffing.\\n\\n\" +\n\n  \"CTA (CALL-TO-ACTION) REQUIREMENTS:\\n\" +\n  \"- Every post MUST end with a clear, natural, and relevant CTA or engagement question.\\n\" +\n  \"- Place the CTA at the very end of the post.\\n\" +\n  \"- Make each platform's CTA distinct and appropriate for its audience.\\n\" +\n  \"- The CTA must relate directly to the post's topic.\\n\" +\n  \"- Prefer specific questions that invite an opinion, experience, example, or practical response.\\n\" +\n  \"- Avoid vague or repetitive endings such as 'What do you think?' when a more specific question is possible.\\n\" +\n  \"- Do not force unrelated actions or promotional requests.\\n\" +\n  \"- Never omit the CTA from any platform post.\\n\\n\" +\n\n  \"FINAL QUALITY CHECK:\\n\" +\n  \"- Confirm that all three posts address the reviewer's feedback.\\n\" +\n  \"- Confirm that LinkedIn, X, and Instagram each end with a clear CTA.\\n\" +\n  \"- Confirm that the X post is below 280 characters, including spaces and punctuation.\\n\" +\n  \"- Confirm that the original idea, brand identity, and tone are preserved.\\n\" +\n  \"- Confirm that no unsupported facts or claims have been introduced.\\n\\n\" +\n\n  \"OUTPUT REQUIREMENTS:\\n\" +\n  \"- Return all three rewritten posts using the required structured output schema.\\n\" +\n  \"- Use exactly these fields: linkedin, x, instagram.\\n\" +\n  \"- Each field must contain a complete string.\\n\" +\n  \"- Do not include explanations, markdown code fences, or additional fields.\"\n}}\n",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        496,
+        256
+      ],
+      "id": "b94df5fd-c40c-4526-9033-bd8abe17ded0",
+      "name": "AI Rewrite Posts,Basic LLM Chain",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"linkedin\": \"Rewritten LinkedIn post based on reviewer feedback.\",\n  \"x\": \"Rewritten X post under 280 characters.\",\n  \"instagram\": \"Rewritten Instagram post based on reviewer feedback.\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        592,
+        400
+      ],
+      "id": "c03e9ec5-2ec7-43f4-a889-fcc488aff2b2",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        400
+      ],
+      "id": "bc1a6b86-958d-4386-b157-aa551e2aedc9",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "7OeEVklgHFXSabDL",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "ad59457e-8663-4632-b894-dba7ed456c82",
+              "leftValue": "={{ $json.approval_status }}",
+              "rightValue": "Rejected",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -16,
+        256
+      ],
+      "id": "91597ed8-60d2-4d06-bd6b-31ae268d9fe8",
+      "name": "Check Rejection Status,If"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        768,
+        144
+      ],
+      "id": "109236f5-11cd-4b0f-b3c8-edb5d2e1b771",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "\nconst original = $json;\nconst rewritten = original.output;\n\nif (\n  !rewritten ||\n  !rewritten.linkedin ||\n  !rewritten.x ||\n  !rewritten.instagram\n) {\n  throw new Error(\"Rewritten social media posts are missing.\");\n}\n\nreturn {\n  json: {\n    ...original,\n\n    linkedin: rewritten.linkedin,\n    x: rewritten.x,\n    instagram: rewritten.instagram,\n\n    x_character_count: rewritten.x.length,\n\n    approval_status: \"Pending\",\n    review_notes: \"\"\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        208
+      ],
+      "id": "94450b37-1c1b-4667-bd37-b5822c516fbc",
+      "name": "Prepare Revised Row"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4",
+          "mode": "list",
+          "cachedResultName": "Project 01 - Social Media Approval",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "linkedin": "={{ $json.linkedin }}",
+            "x": "={{ $json.x }}",
+            "instagram": "={{ $json.instagram }}",
+            "x_character_count": "={{ $json.x_character_count }}",
+            "approval_status": "={{ $json.approval_status }}",
+            "review_notes": "={{ $json.review_notes }}",
+            "x_validation": "={{ $json.x_validation }}",
+            "cta_validation": "={{ $json.cta_validation }}",
+            "banned_words_validation": "={{ $json.banned_words_validation }}",
+            "created_at": "={{$json.created_at}}"
+          },
+          "matchingColumns": [
+            "created_at"
+          ],
+          "schema": [
+            {
+              "id": "idea",
+              "displayName": "idea",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tone",
+              "displayName": "tone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brand_name",
+              "displayName": "brand_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin",
+              "displayName": "linkedin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "x",
+              "displayName": "x",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "instagram",
+              "displayName": "instagram",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "x_character_count",
+              "displayName": "x_character_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "approval_status",
+              "displayName": "approval_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "review_notes",
+              "displayName": "review_notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cta_validation",
+              "displayName": "cta_validation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "banned_words_validation",
+              "displayName": "banned_words_validation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "x_validation",
+              "displayName": "x_validation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_prompt",
+              "displayName": "image_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_name",
+              "displayName": "image_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_file_id",
+              "displayName": "image_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_url",
+              "displayName": "image_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_status",
+              "displayName": "image_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1328,
+        208
+      ],
+      "id": "184135f1-25b9-4db6-a54c-65b61eac8dcd",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HCgRevXb0849cBuT",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "\nconst item = $json;\nconst post = item;\n\n// ==========================================\n// CONFIGURATION\n// ==========================================\n\nconst REQUIRED_FIELDS = [\"linkedin\", \"x\", \"instagram\"];\n\nconst MAX_X_CHARACTERS = 279;\nconst CTA_CHECK_LENGTH = 500;\n\n// ==========================================\n// STEP 1: VALIDATE REQUIRED POST FIELDS\n// ==========================================\n\nconst invalidFields = REQUIRED_FIELDS.filter((field) => {\n  return (\n    typeof post[field] !== \"string\" ||\n    post[field].trim().length === 0\n  );\n});\n\nif (invalidFields.length > 0) {\n  throw new Error(\n    `Missing or invalid posts: ${invalidFields.join(\", \")}`\n  );\n}\n\n// ==========================================\n// STEP 2: CTA VALIDATION PATTERNS\n// ==========================================\n\nconst ctaPatterns = [\n\n  // A. Questions and audience engagement\n  /\\bwhat\\s+do\\s+you\\s+think\\b/i,\n  /\\bwhat(?:'s|’s)\\s+(?:one|your|the|a|an)\\b/i,\n  /\\bwhat\\s+(?:is|are|was|were|makes|helps|has|have)\\b/i,\n  /\\bhow\\s+(?:do|does|did|are|is|have|has|would|could|can)\\s+you\\b/i,\n  /\\bhave\\s+you\\s+ever\\b/i,\n  /\\bwhich\\s+(?:one|tool|method|approach|option)\\b/i,\n  /\\bwould\\s+you\\b/i,\n  /\\bcan\\s+you\\b/i,\n  /\\bwho\\s+(?:else|has|wants|would)\\b/i,\n  /\\bwhere\\s+do\\s+you\\b/i,\n  /\\bwhen\\s+was\\s+the\\s+last\\s+time\\b/i,\n  /\\bwhy\\s+do\\s+you\\b/i,\n  /\\bwhat\\s+makes\\s+you\\b/i,\n\n  // B. Comments and conversations\n  /\\b(?:leave|drop|write|post)\\s+(?:a\\s+)?comment\\b/i,\n  /\\bshare\\s+(?:your|this|your thoughts|your experience|ideas)\\b/i,\n  /\\btell\\s+(?:us|me)\\b/i,\n  /\\blet\\s+us\\s+know\\b/i,\n  /\\blet[’']?s\\s+discuss\\b/i,\n  /\\bjoin\\s+(?:the\\s+)?conversation\\b/i,\n  /\\bcomment\\s+below\\b/i,\n  /\\banswer\\s+(?:in\\s+the\\s+)?comments\\b/i,\n  /\\bwe[’']?d\\s+love\\s+to\\s+hear\\b/i,\n\n  // C. Explore and learn\n  /\\bexplore\\s+(?:our|the|this|these|free|new)\\b/i,\n  /\\bdiscover\\s+(?:our|the|this|these|free|new)\\b/i,\n  /\\blearn\\s+more\\b/i,\n  /\\bstart\\s+learning\\b/i,\n  /\\bget\\s+started\\b/i,\n  /\\bfind\\s+out\\s+more\\b/i,\n  /\\btake\\s+a\\s+look\\b/i,\n  /\\bcheck\\s+out\\s+(?:our|the|this|these)\\b/i,\n  /\\bread\\s+more\\b/i,\n\n  // D. Try and take action\n  /\\btry\\s+(?:it|this|these|our|a)\\b/i,\n  /\\bgive\\s+it\\s+a\\s+try\\b/i,\n  /\\bput\\s+(?:it|this)\\s+into\\s+practice\\b/i,\n  /\\bstart\\s+(?:today|now|here)\\b/i,\n  /\\bget\\s+involved\\b/i,\n  /\\btake\\s+the\\s+next\\s+step\\b/i,\n  /\\bapply\\s+(?:this|these|it)\\b/i,\n  /\\bpractice\\s+(?:this|these|it)\\b/i,\n\n  // E. Social media actions\n  /\\btag\\s+(?:someone|a\\s+\\w+|your)\\b/i,\n  /\\bfollow\\s+us\\b/i,\n  /\\bsave\\s+this\\b/i,\n  /\\bshare\\s+this\\b/i,\n  /\\bvisit\\s+(?:our|the|this)\\b/i,\n  /\\bdownload\\s+(?:our|the|this)\\b/i,\n  /\\bwatch\\s+(?:this|our|the)\\b/i,\n  /\\bsign\\s+up\\b/i,\n  /\\bsubscribe\\b/i\n];\n\n// ==========================================\n// STEP 3: CHECK CTA / QUESTION\n// ==========================================\n\nconst missingCta = REQUIRED_FIELDS.filter((field) => {\n\n  const cleanPost = post[field].trim();\n\n  // Inspect the ending section\n  const endingSection = cleanPost.slice(-CTA_CHECK_LENGTH);\n\n  // Recognize CTA patterns\n  const hasPattern = ctaPatterns.some((pattern) => {\n    return pattern.test(endingSection);\n  });\n\n  // Recognize a direct engagement question\n  const hasQuestion = /\\?/.test(endingSection);\n\n  // Diagnostic log\n  console.log(\"CTA DEBUG:\", {\n    field,\n    hasPattern,\n    hasQuestion,\n    endingSection: endingSection.slice(-150)\n  });\n\n  return !hasPattern && !hasQuestion;\n});\n\nif (missingCta.length > 0) {\n  throw new Error(\n    `Missing CTA or engagement question in: ${missingCta.join(\", \")}`\n  );\n}\n\n// ==========================================\n// STEP 4: CHECK BANNED TERMS\n// ==========================================\n\nconst bannedTerms = [\n  \"guaranteed\",\n  \"miracle cure\",\n  \"get rich quick\",\n  \"100% guaranteed\"\n];\n\nconst bannedMatches = REQUIRED_FIELDS.flatMap((field) => {\n\n  const normalizedText = post[field].toLowerCase();\n\n  return bannedTerms\n    .filter((term) => normalizedText.includes(term))\n    .map((term) => `${field}: \"${term}\"`);\n});\n\nif (bannedMatches.length > 0) {\n  throw new Error(\n    `Banned terms detected: ${bannedMatches.join(\", \")}`\n  );\n}\n\n// ==========================================\n// STEP 5: VALIDATE X CHARACTER COUNT\n// ==========================================\n\nconst xPost = post.x.trim();\n\n// Count Unicode code points\nconst characterCount = [...xPost].length;\n\nif (characterCount > MAX_X_CHARACTERS) {\n  throw new Error(\n    `X post is too long: ${characterCount} characters. Maximum allowed is ${MAX_X_CHARACTERS}.`\n  );\n}\n\n// ==========================================\n// STEP 6: RETURN VALIDATED RECORD\n// ==========================================\n\nreturn {\n  json: {\n    ...item,\n    x_character_count: characterCount,\n    x_validation: \"Passed\",\n    cta_validation: \"Passed\",\n    banned_words_validation: \"Passed\"\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1136,
+        208
+      ],
+      "id": "967ab60c-1d67-4c57-a558-6b647c9dc1e3",
+      "name": "Validate Revised Posts"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "012765f6-ea25-4109-85ad-54e0fa813910",
+              "leftValue": "={{ $json.review_notes }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        208,
+        224
+      ],
+      "id": "b6d7265b-9e27-4c79-af91-aa3d224f10bf",
+      "name": "Check Feedback,If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6a332caf-1d6f-49a0-9cf0-e21340a44af5",
+              "name": "approved_posts_row_number",
+              "value": "={{$json.row_number}}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        528,
+        -192
+      ],
+      "id": "13a1c5d5-dfc1-4377-ae0a-4ca3f5911dd6",
+      "name": "Mark Existing Approved Row,Edit field set"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Approval Listener, Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check Approval Status, If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Approval Status, If": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Rejection Status,If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Mark Existing Approved Row,Edit field set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Duplicate": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Approved Posts, Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Rewrite Posts,Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Rewrite Posts,Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Rejection Status,If": {
+      "main": [
+        [
+          {
+            "node": "Check Feedback,If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Rewrite Posts,Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Prepare Revised Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Revised Row": {
+      "main": [
+        [
+          {
+            "node": "Validate Revised Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Revised Posts": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Feedback,If": {
+      "main": [
+        [
+          {
+            "node": "AI Rewrite Posts,Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Existing Approved Row,Edit field set": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "06f09791-3a7d-4d6c-bb7e-b3bb80c91e21",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7b863ea972af3b2694f4c895fd64fcef47a5649bf24439bf95c1c5a54eb6ca52"
+  },
+  "nodeGroups": [],
+  "id": "Mv0VmNtijSYbQD5g",
+  "tags": []
+}

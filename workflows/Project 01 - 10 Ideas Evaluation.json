@@ -1,0 +1,261 @@
+{
+  "name": "Project 01 - 10 Ideas Evaluation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "903c88d5-e3d5-474c-a91e-fd7ea2a0c283",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst ideas = [\n  \"Why making mistakes is an important part of learning\",\n  \"How AI can make learning more interactive\",\n  \"Why every student learns at a different pace\",\n  \"The importance of curiosity in education\",\n  \"How teachers can encourage critical thinking\",\n  \"Why learning should be accessible to everyone\",\n  \"How technology is changing education\",\n  \"Why asking questions makes us better learners\",\n  \"The role of practice in mastering new skills\",\n  \"How parents can support children's learning\"\n];\n\nreturn ideas.map((idea, index) => ({\n  json: {\n    idea_number: index + 1,\n    idea: idea\n  }\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "243ae258-4913-4ee3-a706-a8cb6d2efbe8",
+      "name": "Prepare 10 Ideas"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2d6cf31b-bc16-413e-9cf0-f3e84ce28803",
+              "name": "brand_name",
+              "value": "Khan Academy",
+              "type": "string"
+            },
+            {
+              "id": "5001bbf5-cfb4-4612-ac7d-d4d731fb57b4",
+              "name": "brand_voice",
+              "value": "Clear, encouraging, supportive, educational, learner-first, friendly, and welcoming. Use simple language and explain ideas in an accessible way.",
+              "type": "string"
+            },
+            {
+              "id": "3d705286-c3fc-439d-adcc-7ee63f596e8f",
+              "name": "target_audience",
+              "value": "Students, teachers, and parents interested in accessible, effective, and technology-supported education.",
+              "type": "string"
+            },
+            {
+              "id": "1eb224f7-92d1-49b6-86d4-b3c8a52a2627",
+              "name": "brand_rules",
+              "value": "1. Keep all educational information accurate and avoid unsupported statistics or claims. 2. Never make misleading promises about learning outcomes. 3. Use inclusive, respectful, and learner-first language. 4. Avoid complicated jargon when simple language is possible. 5. Encourage curiosity, exploration, and lifelong learning. 6. Do not invent facts, research findings, or official brand statements. 7. Include a clear and relevant Call To Action (CTA) in every platform draft, encouraging the audience to take a meaningful next step. 8. Never use misleading or exaggerated promotional language, including these banned terms and phrases: \"guaranteed\", \"miracle cure\", \"get rich quick\", and \"100% guaranteed\".",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "2002ed60-1356-48c6-b7ca-ccde63c254ad",
+      "name": "Add Brand Information"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "FE1g0p43JkytjKgW",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/FE1g0p43JkytjKgW",
+          "cachedResultName": "Project 01 - AI Social Media Agent - Voice Integration Test"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "idea_number": "={{ $json.idea_number }}",
+            "idea": "={{ $json.idea }}",
+            "brand_name": "={{ $json.brand_name }}",
+            "brand_voice": "={{ $json.brand_voice }}",
+            "target_audience": "={{ $json.target_audience }}",
+            "brand_rules": "={{ $json.brand_rules }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "idea_number",
+              "displayName": "idea_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "idea",
+              "displayName": "idea",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "brand_name",
+              "displayName": "brand_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "brand_voice",
+              "displayName": "brand_voice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "target_audience",
+              "displayName": "target_audience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "brand_rules",
+              "displayName": "brand_rules",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        896,
+        0
+      ],
+      "id": "457f4b85-6768-4b1e-8564-7516ee8981cc",
+      "name": "Call 'Project 01 - AI Social Media Agent - Voice Integration Test'"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "99f12125-b925-44da-a7d0-291b529ff73b",
+              "leftValue": "={{ $json.idea_number }}",
+              "rightValue": 10,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "6c391a91-858e-4d40-84a8-9ab9577cd04c",
+      "name": "Filter"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare 10 Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare 10 Ideas": {
+      "main": [
+        [
+          {
+            "node": "Add Brand Information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Brand Information": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Call 'Project 01 - AI Social Media Agent - Voice Integration Test'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "47f79485-13a4-423a-8edd-a1c9619703e9",
+  "meta": {
+    "instanceId": "7b863ea972af3b2694f4c895fd64fcef47a5649bf24439bf95c1c5a54eb6ca52"
+  },
+  "nodeGroups": [],
+  "id": "n8MRlFQ4fmR5AGVz",
+  "tags": []
+}

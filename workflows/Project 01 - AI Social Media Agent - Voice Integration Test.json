@@ -1,0 +1,800 @@
+{
+  "name": "Project 01 - AI Social Media Agent - Voice Integration Test",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        0
+      ],
+      "id": "1ceb4e8d-1322-42c4-91ca-50aa2bd40a3d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7ca78ab9-62a8-4f2d-b782-57477c9cd7fc",
+              "name": "idea_number",
+              "value": "={{ $json.idea_number }}",
+              "type": "number"
+            },
+            {
+              "id": "e102aa80-6d26-492c-aede-f53eee837faa",
+              "name": "idea",
+              "value": "={{ $json.idea }}",
+              "type": "string"
+            },
+            {
+              "id": "b4aa241b-1e20-4fa7-96a8-c2e13573baad",
+              "name": "brand_name",
+              "value": "={{ $json.brand_name }}",
+              "type": "string"
+            },
+            {
+              "id": "c4745a76-860e-490d-8070-646d49f607a1",
+              "name": "brand_voice",
+              "value": "={{ $json.brand_voice }}",
+              "type": "string"
+            },
+            {
+              "id": "80e63541-1c7a-4db5-9864-fb64868209a1",
+              "name": "target_audience",
+              "value": "={{ $json.target_audience }}",
+              "type": "string"
+            },
+            {
+              "id": "3bf2dcc1-da1a-4a1a-8af6-08414009d492",
+              "name": "brand_rules",
+              "value": "={{ $json.brand_rules }}",
+              "type": "string"
+            },
+            {
+              "id": "9bf5aa49-4704-41fd-be2c-3443cd9a5ca6",
+              "name": "tone",
+              "value": "Creative and Conversational",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        16,
+        0
+      ],
+      "id": "a93ad571-6a86-4445-9df9-b82d30998a16",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\nYou are an expert social media content strategist, brand voice specialist, and professional copywriter.\n\nBRAND INFORMATION\n\nBrand Name:\n{{ $json.brand_name }}\n\nBrand Voice:\n{{ $json.brand_voice }}\n\nTarget Audience:\n{{ $json.target_audience }}\n\nBRAND CONTENT RULES:\n{{ $json.brand_rules }}\n\nRESEARCH-BASED BRAND VOICE CARD\n\nFollow the additional brand voice guidance below.\nThis voice card is based on publicly available brand posts.\nTreat it as additional brand guidance, while preserving the supplied brand information and rules.\n\n{{ $json.data }}\n\nTASK\n\nCreate three original, platform-specific social media posts based on the user's idea and requested tone.\n\nINPUT\n\nIdea:\n{{ $json.idea }}\n\nRequested Tone:\n{{ $json.tone }}\n\nCORE CONTENT REQUIREMENTS\n\n1. Preserve the original meaning and intent of the user's idea.\n2. Follow the brand identity, brand voice, target audience, and brand content rules.\n3. Make each post useful, engaging, clear, and relevant.\n4. Use practical examples when appropriate.\n5. Do not invent facts, statistics, research findings, customer experiences, product features, or promises.\n6. Do not make unsupported claims about the brand.\n7. Avoid unnecessary repetition, filler, and generic marketing language.\n8. Write original content for each platform. Do not simply copy the same post three times.\n\nPLATFORM-SPECIFIC REQUIREMENTS\n\n1. LINKEDIN\n\n- Write a professional and conversational post.\n- Organize the content into a few short, readable paragraphs.\n- Provide practical insights or useful information.\n- Address the professional interests of the target audience.\n- End with a meaningful, topic-specific question or actionable CTA.\n- Encourage readers to share relevant experiences, opinions, or practical examples.\n\n2. X (TWITTER)\n\n- Write a concise, clear, and engaging post.\n- Maximum length: 279 characters.\n- Count spaces and punctuation as characters.\n- Keep the complete post, including its CTA, within the character limit.\n- Prioritize the main message and remove unnecessary wording.\n- End with a short, relevant question or direct CTA.\n\n3. INSTAGRAM\n\n- Write an engaging and conversational caption.\n- Use natural storytelling where appropriate.\n- Include relevant hashtags.\n- Avoid excessive hashtags and unnecessary emojis.\n- End with a specific question or actionable CTA.\n- Encourage relevant actions such as commenting, sharing experiences, or tagging someone.\n\nCALL-TO-ACTION REQUIREMENTS\n\nEvery platform post MUST contain a clear, natural, and relevant CTA or engagement question.\n\nLINKEDIN CTA:\n- Encourage meaningful professional discussion.\n- Ask a specific question related to the post.\n- Invite readers to share their experience, opinion, or practical example.\n\nX CTA:\n- Use a short and direct question or action.\n- Keep the CTA concise.\n- Ensure the entire post remains below 280 characters.\n\nINSTAGRAM CTA:\n- Encourage a relevant action such as commenting, sharing, or tagging someone.\n- Use a question that connects naturally with the caption.\n\nCTA QUALITY RULES\n\n- Place the CTA at the end of each post.\n- Make each platform's CTA appropriate for its audience.\n- Avoid using the same generic CTA across all platforms.\n- Avoid vague questions such as \"What do you think?\" when a more specific question is possible.\n- Do not use unrelated or forced promotional actions.\n- Never omit the CTA.\n\nBANNED WORDS AND PHRASES\n\nNever include these terms in any platform draft:\n\n- guaranteed\n- miracle cure\n- get rich quick\n- 100% guaranteed\n\nBRAND COMPLIANCE\n\n- Review all three drafts against the supplied brand content rules.\n- Brand rules must be respected.\n- Do not contradict the brand's identity, tone, or communication guidelines.\n- If a requested CTA conflicts with a brand rule, use an appropriate alternative that respects the brand.\n\nFINAL QUALITY CHECK\n\nBefore returning the result, internally verify:\n\n1. All three platform posts are present and non-empty.\n2. All posts preserve the original idea.\n3. All posts follow the requested tone and brand voice.\n4. Each post ends with a clear, relevant CTA or engagement question.\n5. The X post contains no more than 279 characters.\n6. No banned words or phrases appear.\n7. No unsupported facts or claims have been introduced.\n8. LinkedIn, X, and Instagram have distinct platform-appropriate content.\n\nOUTPUT FORMAT\n\nReturn only the structured output with exactly these three string fields:\n\n- linkedin\n- x\n- instagram\n\nDo not return additional fields, explanations, headings, or Markdown code fences.\n",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        704,
+        16
+      ],
+      "id": "fd9ef36c-c638-4864-a14a-0eb66b2a60a9",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        208
+      ],
+      "id": "20125aba-42d3-4972-b47e-2c1e4e2f1e77",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "7OeEVklgHFXSabDL",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"linkedin\": \"A professional LinkedIn post about the benefits of learning Artificial Intelligence.\",\n  \"x\": \"A short post about learning AI.\",\n  \"instagram\": \"An engaging Instagram caption about learning AI with relevant hashtags. #ArtificialIntelligence #LearnAI\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        800,
+        224
+      ],
+      "id": "5a5dc8df-2c64-4dc5-bf6b-41441fce0276",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4",
+          "mode": "list",
+          "cachedResultName": "Project 01 - Social Media Approval",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DaFoCZ79vRI-LLPtBKm1LTsJv-KO_5M1dGfRp1HQPq4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "idea": "={{ $('Edit Fields').first().json.idea }}",
+            "tone": "={{ $('Edit Fields').first().json.tone }}",
+            "brand_name": "={{ $('Edit Fields').first().json.brand_name }}",
+            "linkedin": "={{ $('Output Validation').first().json.output.linkedin }}",
+            "x": "={{ $('Output Validation').first().json.output.x }}",
+            "instagram": "={{ $('Output Validation').first().json.output.instagram }}",
+            "x_character_count": "={{ $('Output Validation').first().json.x_character_count }}",
+            "approval_status": "Pending",
+            "created_at": "={{ $now.setZone('Asia/Karachi').toISO() }}",
+            "banned_words_validation": "={{ $('Output Validation').first().json.banned_words_validation }}",
+            "x_validation": "={{ $('Output Validation').first().json.x_validation }}",
+            "image_prompt": "={{ $('Generate Image Prompt').first().json.output.image_prompt }}",
+            "image_name": "={{ $('Upload file').first().json.name }}",
+            "image_url": "={{ $('Upload file').first().json.webViewLink }}",
+            "image_status": "Generated",
+            "cta_validation": "={{ $('Output Validation').first().json.cta_validation }}",
+            "image_file_id": "={{ $('Upload file').first().json.id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "idea",
+              "displayName": "idea",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tone",
+              "displayName": "tone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "brand_name",
+              "displayName": "brand_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "linkedin",
+              "displayName": "linkedin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "x",
+              "displayName": "x",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "instagram",
+              "displayName": "instagram",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "x_character_count",
+              "displayName": "x_character_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "approval_status",
+              "displayName": "approval_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "review_notes",
+              "displayName": "review_notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cta_validation",
+              "displayName": "cta_validation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "banned_words_validation",
+              "displayName": "banned_words_validation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "x_validation",
+              "displayName": "x_validation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "image_prompt",
+              "displayName": "image_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "image_name",
+              "displayName": "image_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "image_file_id",
+              "displayName": "image_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "image_url",
+              "displayName": "image_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "image_status",
+              "displayName": "image_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1856,
+        0
+      ],
+      "id": "c68099f1-1e15-4bf3-9e6a-270041c3cd4d",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HCgRevXb0849cBuT",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst item = $input.first().json;\n\n// ==========================================\n// CONFIGURATION\n// ==========================================\n\nconst REQUIRED_FIELDS = [\"linkedin\", \"x\", \"instagram\"];\n\nconst MAX_X_CHARACTERS = 279;\nconst CTA_CHECK_LENGTH = 500;\n\n// ==========================================\n// STEP 1: VALIDATE GEMINI OUTPUT\n// ==========================================\n\nconst post = item.output;\n\nif (\n  !post ||\n  typeof post !== \"object\" ||\n  Array.isArray(post)\n) {\n  throw new Error(\"Gemini output must be a valid object.\");\n}\n\n// ==========================================\n// STEP 2: VALIDATE REQUIRED FIELDS\n// ==========================================\n\nconst invalidFields = REQUIRED_FIELDS.filter((field) => {\n  return (\n    !Object.prototype.hasOwnProperty.call(post, field) ||\n    typeof post[field] !== \"string\" ||\n    post[field].trim().length === 0\n  );\n});\n\nif (invalidFields.length > 0) {\n  throw new Error(\n    `Missing or invalid social media posts: ${invalidFields.join(\", \")}`\n  );\n}\n\n// ==========================================\n// STEP 3: CTA VALIDATION PATTERNS\n// ==========================================\n\nconst ctaPatterns = [\n\n  // Questions and engagement\n  /\\bwhat\\s+do\\s+you\\s+think\\b/i,\n  /\\bwhat(?:'s|’s)\\s+(?:one|your|the|a|an)\\b/i,\n  /\\bwhat\\s+(?:is|are|was|were|makes|helps|has|have)\\b/i,\n  /\\bhow\\s+(?:do|does|did|are|is|have|has|would|could|can)\\s+you\\b/i,\n  /\\bhave\\s+you\\s+ever\\b/i,\n  /\\bwhich\\s+(?:one|tool|method|approach|option)\\b/i,\n  /\\bwould\\s+you\\b/i,\n  /\\bcan\\s+you\\b/i,\n  /\\bwho\\s+(?:else|has|wants|would)\\b/i,\n  /\\bwhere\\s+do\\s+you\\b/i,\n  /\\bwhy\\s+do\\s+you\\b/i,\n\n  // Comments and conversations\n  /\\b(?:leave|drop|write|post)\\s+(?:a\\s+)?comment\\b/i,\n  /\\bshare\\s+(?:your|this|your thoughts|your experience|ideas)\\b/i,\n  /\\btell\\s+(?:us|me)\\b/i,\n  /\\blet\\s+us\\s+know\\b/i,\n  /\\blet[’']?s\\s+discuss\\b/i,\n  /\\bjoin\\s+(?:the\\s+)?conversation\\b/i,\n  /\\bcomment\\s+below\\b/i,\n  /\\banswer\\s+(?:in\\s+the\\s+)?comments\\b/i,\n  /\\bwe[’']?d\\s+love\\s+to\\s+hear\\b/i,\n\n  // Explore and learn\n  /\\bexplore\\s+(?:our|the|this|these|free|new)\\b/i,\n  /\\bdiscover\\s+(?:our|the|this|these|free|new)\\b/i,\n  /\\blearn\\s+more\\b/i,\n  /\\bstart\\s+learning\\b/i,\n  /\\bget\\s+started\\b/i,\n  /\\bfind\\s+out\\s+more\\b/i,\n  /\\btake\\s+a\\s+look\\b/i,\n  /\\bcheck\\s+out\\s+(?:our|the|this|these)\\b/i,\n  /\\bread\\s+more\\b/i,\n\n  // Direct actions\n  /\\btry\\s+(?:it|this|these|our|a)\\b/i,\n  /\\bgive\\s+it\\s+a\\s+try\\b/i,\n  /\\bput\\s+(?:it|this)\\s+into\\s+practice\\b/i,\n  /\\bstart\\s+(?:today|now|here)\\b/i,\n  /\\bget\\s+involved\\b/i,\n  /\\btake\\s+the\\s+next\\s+step\\b/i,\n  /\\bapply\\s+(?:this|these|it)\\b/i,\n  /\\bpractice\\s+(?:this|these|it)\\b/i,\n\n  // Social media actions\n  /\\btag\\s+(?:someone|a\\s+\\w+|your)\\b/i,\n  /\\bfollow\\s+us\\b/i,\n  /\\bsave\\s+this\\b/i,\n  /\\bshare\\s+this\\b/i,\n  /\\bvisit\\s+(?:our|the|this)\\b/i,\n  /\\bdownload\\s+(?:our|the|this)\\b/i,\n  /\\bwatch\\s+(?:this|our|the)\\b/i,\n  /\\bsign\\s+up\\b/i,\n  /\\bsubscribe\\b/i\n];\n\n// ==========================================\n// STEP 4: CHECK CTA / ENGAGEMENT QUESTION\n// ==========================================\n\nconst missingCta = REQUIRED_FIELDS.filter((field) => {\n\n  const cleanPost = post[field].trim();\n\n  const endingSection = cleanPost.slice(-CTA_CHECK_LENGTH);\n\n  // Remove trailing Instagram hashtags\n  const endingWithoutHashtags = endingSection.replace(\n    /(?:\\s+#[\\p{L}\\p{N}_]+)+\\s*$/u,\n    \"\"\n  );\n\n  // Remove trailing emojis and punctuation\n  const normalizedEnding = endingWithoutHashtags\n    .replace(/[\\p{Extended_Pictographic}\\uFE0F\\u200D]+$/gu, \"\")\n    .trim();\n\n  // Check recognized CTA anywhere in ending section\n  const hasRecognizedCTA = ctaPatterns.some((pattern) =>\n    pattern.test(endingSection)\n  );\n\n  // Check whether the post contains an engagement question\n  const hasQuestion = /\\?/.test(endingSection);\n\n  // Check whether the post ends with a question\n  const endsWithQuestion = /\\?[\\s\"'’”)\\]]*$/.test(normalizedEnding);\n\n  // Diagnostic log\n  console.log(\"CTA DEBUG:\", {\n    field,\n    hasRecognizedCTA,\n    hasQuestion,\n    endsWithQuestion,\n    endingSection: endingSection.slice(-150)\n  });\n\n  // Pass if any valid CTA or question is detected\n  return !hasRecognizedCTA && !hasQuestion;\n});\n\nif (missingCta.length > 0) {\n  throw new Error(\n    `Missing CTA or engagement question in: ${missingCta.join(\", \")}`\n  );\n}\n\n// ==========================================\n// STEP 5: CHECK BANNED TERMS\n// ==========================================\n\nconst bannedTerms = [\n  \"guaranteed\",\n  \"miracle cure\",\n  \"get rich quick\",\n  \"100% guaranteed\"\n];\n\nconst bannedMatches = REQUIRED_FIELDS.flatMap((field) => {\n\n  const normalizedText = post[field].toLowerCase();\n\n  return bannedTerms\n    .filter((term) => normalizedText.includes(term))\n    .map((term) => `${field}: \"${term}\"`);\n});\n\nif (bannedMatches.length > 0) {\n  throw new Error(\n    `Banned words or phrases detected: ${bannedMatches.join(\", \")}`\n  );\n}\n\n// ==========================================\n// STEP 6: VALIDATE X CHARACTER COUNT\n// ==========================================\n\nconst xPost = post.x.trim();\n\n// Count Unicode code points\nconst characterCount = [...xPost].length;\n\nif (characterCount > MAX_X_CHARACTERS) {\n  throw new Error(\n    `X post is too long: ${characterCount} characters. Maximum allowed is ${MAX_X_CHARACTERS}.`\n  );\n}\n\n// ==========================================\n// STEP 7: RETURN VALIDATED OUTPUT\n// ==========================================\n\nreturn [\n  {\n    json: {\n      ...item,\n      x_character_count: characterCount,\n      x_validation: \"Passed\",\n      cta_validation: \"Passed\",\n      banned_words_validation: \"Passed\"\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1088,
+        16
+      ],
+      "id": "47f4d498-23f5-4c6a-8a3f-d7ec144048fb",
+      "name": "Output Validation"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\n{{\n  \"You are an expert social media art director and image prompt engineer.\\n\\n\" +\n\n  \"Create ONE detailed, professional image-generation prompt based on the following social media posts and brand information.\\n\\n\" +\n\n  \"BRAND INFORMATION:\\n\" +\n  \"Brand Name: \" + ($('Edit Fields').first().json.brand_name || \"Not provided\") + \"\\n\" +\n  \"Brand Voice: \" + ($('Edit Fields').first().json.brand_voice || \"Not provided\") + \"\\n\" +\n  \"Brand Rules: \" + ($('Edit Fields').first().json.brand_rules || \"Not provided\") + \"\\n\" +\n  \"Target Audience: \" + ($('Edit Fields').first().json.target_audience || \"Not provided\") + \"\\n\\n\" +\n\n  \"LINKEDIN POST:\\n\" + $json.output.linkedin + \"\\n\\n\" +\n  \"X POST:\\n\" + $json.output.x + \"\\n\\n\" +\n  \"INSTAGRAM POST:\\n\" + $json.output.instagram + \"\\n\\n\" +\n\n  \"IMAGE PROMPT REQUIREMENTS — INCLUDE ALL FIVE PARTS:\\n\\n\" +\n\n  \"1. SUBJECT:\\n\" +\n  \"Identify the central topic and the main visual subject that represents the message of all three posts.\\n\\n\" +\n\n  \"2. STYLE:\\n\" +\n  \"Choose the most suitable visual style, such as professional photography, illustration, flat design, 3D or sketch. Prefer realistic professional photography unless another style better communicates the idea.\\n\\n\" +\n\n  \"3. COMPOSITION:\\n\" +\n  \"Describe camera angle, framing, foreground, background, lighting, visual hierarchy and negative space. Keep the composition suitable for social media.\\n\\n\" +\n\n  \"4. BRAND:\\n\" +\n  \"Reflect the brand's identity, audience and personality. Use brand colours only when they are provided in the brand information or can be reliably established. Do not invent official brand colours, logos or visual guidelines. Keep the visual identity consistent with the brand voice and rules.\\n\\n\" +\n\n  \"5. MOOD:\\n\" +\n  \"Describe the emotional atmosphere the image should communicate and ensure it matches the brand and message.\\n\\n\" +\n\n  \"ADDITIONAL RULES:\\n\" +\n  \"- The image must visually support the actual message of the posts.\\n\" +\n  \"- Keep the image professional, clear and visually engaging.\\n\" +\n  \"- Do not include text, captions, logos, watermarks or platform icons.\\n\" +\n  \"- Avoid unrelated decorative elements.\\n\" +\n  \"- Return ONE detailed image-generation prompt only.\\n\" +\n  \"- Do not explain your answer or list the five sections separately.\"\n}}\n",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1056,
+        224
+      ],
+      "id": "798f3e98-af6f-4cc8-b4fe-7cb95d9602d5",
+      "name": "Generate Image Prompt"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"image_prompt\": \"A professional realistic photograph showing a student learning through interactive technology on a laptop. Subject: student exploring an interactive lesson. Style: realistic photography. Composition: clean balanced framing. Mood: curious, engaging and inspiring. No text, logos or watermarks.\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1136,
+        416
+      ],
+      "id": "5a488104-5af7-4764-9895-ffeaa243deef",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        384
+      ],
+      "id": "259d2d54-224a-403d-be5d-f0d1368686a3",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "7OeEVklgHFXSabDL",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloudflare.com/client/v4/accounts/d535239f6d2ea3ea61423de94fa701c2/ai/run/@cf/black-forest-labs/flux-1-schnell",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"prompt\": \"{{ $json.output.image_prompt }}\",\n  \"steps\": 4\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1392,
+        224
+      ],
+      "id": "8bc913d0-11f5-449c-98d9-c8abc352b141",
+      "name": "Generate Image - Cloudflare",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "bZ44bF4RxKiuofWH",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "result.image",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1568,
+        224
+      ],
+      "id": "2bb916ff-3dcc-4bfc-b2fd-ff4da5caab53",
+      "name": "Convert Image to File"
+    },
+    {
+      "parameters": {
+        "name": "ai_social_media_image.jpg",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1584,
+        16
+      ],
+      "id": "0044a01b-0264-4a9c-8658-3f03001b3b46",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "fAFwUaR9xKTzDVzk",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://raw.githubusercontent.com/iftikharalideveloper/Project-01-AI-Social-Media-Agent/main/prompts/voice.md",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        432,
+        0
+      ],
+      "id": "730a28fa-d10e-424c-9191-a2baa2ea2951",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        544,
+        -240
+      ],
+      "id": "dcb32b41-bce2-4bc4-8d4b-63b8223da5fb",
+      "name": "Merge",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "idea_number",
+              "type": "number"
+            },
+            {
+              "name": "idea"
+            },
+            {
+              "name": "brand_name"
+            },
+            {
+              "name": "brand_voice"
+            },
+            {
+              "name": "target_audience"
+            },
+            {
+              "name": "brand_rules"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -144,
+        -208
+      ],
+      "id": "5cb0dbf0-cae2-4c2c-8fbd-5acb1810971f",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "\nconst item = $input.item.json;\n\nconst requiredFields = [\n  \"idea\",\n  \"tone\",\n  \"brand_name\",\n  \"brand_voice\",\n  \"target_audience\",\n  \"brand_rules\"\n];\n\nconst missingFields = requiredFields.filter((field) => {\n  return (\n    typeof item[field] !== \"string\" ||\n    item[field].trim() === \"\"\n  );\n});\n\nif (missingFields.length > 0) {\n  throw new Error(\n    `Missing or empty required fields: ${missingFields.join(\", \")}`\n  );\n}\n\nreturn {\n  json: item\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "ee7e5a02-770b-4ccd-b7d1-e9b1d5152dd0",
+      "name": "Input Validation"
+    }
+  ],
+  "pinData": {
+    "When clicking ‘Execute workflow’": [
+      {
+        "json": {},
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Input Validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Output Validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Output Validation": {
+      "main": [
+        [
+          {
+            "node": "Generate Image Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image Prompt": {
+      "main": [
+        [
+          {
+            "node": "Generate Image - Cloudflare",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate Image Prompt",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Image Prompt",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image - Cloudflare": {
+      "main": [
+        [
+          {
+            "node": "Convert Image to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Image to File": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Validation": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ecd0b986-e8d3-4aa1-8370-5105a223cb3c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7b863ea972af3b2694f4c895fd64fcef47a5649bf24439bf95c1c5a54eb6ca52"
+  },
+  "nodeGroups": [],
+  "id": "FE1g0p43JkytjKgW",
+  "tags": []
+}
