@@ -41,18 +41,6 @@ Khan Academy's official internal brand guideline.
 
 **2-minute demo:** `[video link]`
 
-Suggested walkthrough:
-
-  Time         Demonstration
-  ------------ -----------------------------------------------------
-  0:00--0:15   Introduce the problem and agent
-  0:15--1:15   Run one idea; show three drafts and generated image
-  1:15--1:35   Show the Google Sheets human approval step
-  1:35--1:55   Show evaluation result and pass rate
-  1:55--2:00   Share one important design decision or lesson
-
-Show the working user journey, not just the n8n node layout.
-
 ## 3. How it works
 
 The project has three workflows: a parent workflow for the 10-idea
