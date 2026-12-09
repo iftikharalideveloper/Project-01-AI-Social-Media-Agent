@@ -325,5 +325,5 @@ have been approved, and the 30 posts completed the four-criterion
 evaluation with a reported 100% pass rate. The detailed evaluation
 report is provided separately.
 
-**GitHub repository:** `[Add repository URL]`\
-**Demo video:** `[Add unlisted video link]`
+**GitHub repository:** `[https://github.com/iftikharalideveloper/Project-01-AI-Social-Media-Agent.git]`\
+**Demo video:** `[]`
