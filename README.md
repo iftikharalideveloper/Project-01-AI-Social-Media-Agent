@@ -9,15 +9,17 @@ routes the content through human approval.
 
 ## 1. Brand
 
-  Item                   Details
-  ---------------------- ------------------------
-  Brand                  Khan Academy
-  Platform               n8n
-  Text generation        Google Gemini
-  Image generation       Cloudflare Workers AI
-  Approval and records   Google Sheets
-  Image storage          Google Drive
-  Social platforms       LinkedIn, X, Instagram
+Item Details
+
+---
+
+Brand Khan Academy
+Platform n8n
+Text generation Google Gemini
+Image generation Cloudflare Workers AI
+Approval and records Google Sheets
+Image storage Google Drive
+Social platforms LinkedIn, X, Instagram
 
 The brand voice card was prepared using two official Khan Academy
 LinkedIn posts. It is a project voice reference, not a claim that it is
@@ -39,7 +41,7 @@ Khan Academy's official internal brand guideline.
 
 ## 2. Demo
 
-**2-minute demo:** `[video link]`
+**Demo Video:** [Watch the 2-Minute Demo](https://drive.google.com/file/d/1Zv4oaZwecM_h40YMxfRq3zxvbK7VL7yp/view?usp=sharing)
 
 ## 3. How it works
 
@@ -49,7 +51,7 @@ listener.
 
 ### A. Parent workflow --- `Project 01 - 10 Ideas Evaluation`
 
-``` text
+```text
 Manual Trigger
   → Prepare 10 Ideas (Code)
   → Add Brand Information (Edit Fields)
@@ -57,20 +59,20 @@ Manual Trigger
   → Execute Sub-workflow
 ```
 
--   **Manual Trigger:** starts the run.
--   **Prepare 10 Ideas:** creates 10 test items and assigns
-    `idea_number`.
--   **Add Brand Information:** adds `brand_name`, `brand_voice`,
-    `target_audience`, and `brand_rules`.
--   **Filter:** selects the idea number being processed.
--   **Execute Sub-workflow:** passes the idea and brand fields to the
-    child workflow.
+- **Manual Trigger:** starts the run.
+- **Prepare 10 Ideas:** creates 10 test items and assigns
+  `idea_number`.
+- **Add Brand Information:** adds `brand_name`, `brand_voice`,
+  `target_audience`, and `brand_rules`.
+- **Filter:** selects the idea number being processed.
+- **Execute Sub-workflow:** passes the idea and brand fields to the
+  child workflow.
 
 The 10 original ideas were processed sequentially.
 
 ### B. Content-generation workflow --- `Project 01 - AI Social Media Agent - Voice Integration Test`
 
-``` text
+```text
 When Executed by Another Workflow / Manual Trigger
   → Edit Fields
   → Input Validation
@@ -84,28 +86,28 @@ When Executed by Another Workflow / Manual Trigger
   → Append row in Google Sheets
 ```
 
--   **Edit Fields:** maps the incoming idea and brand details into the
-    expected fields.
--   **Input Validation / Merge:** prepares and combines the input
-    data.
--   **Basic LLM Chain + Gemini Chat Model:** generates the platform
-    content.
--   **Structured Output Parser:** structures the model response.
--   **Output Validation:** checks required post fields and the X
-    character limit.
--   **Image Prompt Generation:** creates a prompt for a related image.
--   **Cloudflare Workers AI:** generates the image.
--   **Convert Image to File:** converts the image response into a file.
--   **Upload to Google Drive:** stores the generated image.
--   **Append row in Google Sheets:** saves the drafts, image
-    information, and `Pending` approval status.
+- **Edit Fields:** maps the incoming idea and brand details into the
+  expected fields.
+- **Input Validation / Merge:** prepares and combines the input
+  data.
+- **Basic LLM Chain + Gemini Chat Model:** generates the platform
+  content.
+- **Structured Output Parser:** structures the model response.
+- **Output Validation:** checks required post fields and the X
+  character limit.
+- **Image Prompt Generation:** creates a prompt for a related image.
+- **Cloudflare Workers AI:** generates the image.
+- **Convert Image to File:** converts the image response into a file.
+- **Upload to Google Drive:** stores the generated image.
+- **Append row in Google Sheets:** saves the drafts, image
+  information, and `Pending` approval status.
 
 ### C. Approval Listener
 
 The separate approval workflow watches Google Sheets for review-status
 changes.
 
-``` text
+```text
 Google Sheets Trigger
   → Get row(s) in sheet
   → Mark Existing Approved Row
@@ -124,11 +126,11 @@ review it again.
 
 The Google Sheets document is `Project 01 - Social Media Approval`.
 
--   **Sheet1:** generated drafts, validation fields, approval status,
-    review notes, and image information.
--   **Approved Posts:** records transferred after approval.
--   **Testing & Review Log:** test IDs, idea numbers, platforms, issues,
-    actions, results, and decisions.
+- **Sheet1:** generated drafts, validation fields, approval status,
+  review notes, and image information.
+- **Approved Posts:** records transferred after approval.
+- **Testing & Review Log:** test IDs, idea numbers, platforms, issues,
+  actions, results, and decisions.
 
 Generated images are stored in Google Drive. The sheet stores image
 name, file ID, URL, and image status.
@@ -142,11 +144,11 @@ and `brand_rules`.
 
 ### Requirements
 
--   An n8n instance.
--   Google account access for Sheets and Drive.
--   Google Gemini credentials configured in n8n.
--   Cloudflare Workers AI credentials.
--   The exported n8n workflow JSON files.
+- An n8n instance.
+- Google account access for Sheets and Drive.
+- Google Gemini credentials configured in n8n.
+- Cloudflare Workers AI credentials.
+- The exported n8n workflow JSON files.
 
 ### Setup
 
@@ -163,16 +165,16 @@ and `brand_rules`.
 
 ### Security
 
--   Never commit API keys, access tokens, passwords, or private
-    credential files.
--   Do not hardcode secrets in workflow code or exported JSON.
--   Use n8n credentials.
--   Search workflow exports for exposed secrets before submission.
-    Revoke and replace any credential that was exposed.
+- Never commit API keys, access tokens, passwords, or private
+  credential files.
+- Do not hardcode secrets in workflow code or exported JSON.
+- Use n8n credentials.
+- Search workflow exports for exposed secrets before submission.
+  Revoke and replace any credential that was exposed.
 
 Suggested repository structure (use your actual exported filenames):
 
-``` text
+```text
 workflows/
 ├── project-01-10-ideas-evaluation.json
 ├── project-01-ai-social-media-agent.json
@@ -184,39 +186,45 @@ workflows/
 The 10 original ideas produced 30 posts: 10 each for LinkedIn, X, and
 Instagram. Each post was checked against four criteria.
 
-  -------------------------------------------------------------------------
-  Criterion             What was checked                             Result
-  --------------------- ---------------------- ----------------------------
-  Brand Tone            Supportive, inclusive,                   30/30 Pass
-                        learner-first, clear,  
-                        non-misleading         
-                        language               
+---
 
-  Platform Length       Platform-appropriate                     30/30 Pass
-                        length; X below 280    
-                        characters             
+Criterion What was checked Result
 
-  Banned Words          Four configured                          30/30 Pass
-                        prohibited phrases     
+---
 
-  CTA                   Relevant closing                         30/30 Pass
-                        question or engagement 
-                        action                 
+Brand Tone Supportive, inclusive, 30/30 Pass
+learner-first, clear,  
+ non-misleading  
+ language
 
-  **Total**             **30 posts × 4                     **120/120 Pass**
-                        checks**               
-  -------------------------------------------------------------------------
+Platform Length Platform-appropriate 30/30 Pass
+length; X below 280  
+ characters
+
+Banned Words Four configured 30/30 Pass
+prohibited phrases
+
+CTA Relevant closing 30/30 Pass
+question or engagement
+action
+
+**Total** **30 posts × 4 **120/120 Pass**
+checks**
+
+---
 
 ### Final result
 
-  Metric                Result
-  ----------------- ----------
-  Original ideas            10
-  Posts evaluated           30
-  Checks                   120
-  Passed                   120
-  Failed                     0
-  **Pass rate**       **100%**
+Metric Result
+
+---
+
+Original ideas 10
+Posts evaluated 30
+Checks 120
+Passed 120
+Failed 0
+**Pass rate** **100%**
 
 Three extra or duplicate records in the source CSV were excluded from
 the 10-idea evaluation.
@@ -225,25 +233,27 @@ the 10-idea evaluation.
 
 Two saved X character counts did not match their actual post text:
 
-  Idea                             Previous count   Recalculated count
-  ------------------------------ ---------------- --------------------
-  Idea 2 --- Making mistakes                  267                  269
-  Idea 5 --- Critical thinking                232                  222
+Idea Previous count Recalculated count
+
+---
+
+Idea 2 --- Making mistakes 267 269
+Idea 5 --- Critical thinking 232 222
 
 Both X posts remain below 280 characters.
 
 ### Method and limitations
 
--   Brand tone and CTA were manually reviewed against the supplied brand
-    rules and post content.
--   X length was checked against the 280-character ceiling.
--   LinkedIn and Instagram length was assessed qualitatively because the
-    project rubric did not specify fixed character limits for them.
--   The banned-word scan checked the four configured phrases using
-    case-insensitive exact-substring matching. It may not catch every
-    synonym, spelling variation, or paraphrase.
--   Individual results and the X count audit are in
-    `Project_01_Evaluation_Report.xlsx`.
+- Brand tone and CTA were manually reviewed against the supplied brand
+  rules and post content.
+- X length was checked against the 280-character ceiling.
+- LinkedIn and Instagram length was assessed qualitatively because the
+  project rubric did not specify fixed character limits for them.
+- The banned-word scan checked the four configured phrases using
+  case-insensitive exact-substring matching. It may not catch every
+  synonym, spelling variation, or paraphrase.
+- Individual results and the X count audit are in
+  `Project_01_Evaluation_Report.xlsx`.
 
 ## 6. Decisions
 
@@ -274,22 +284,26 @@ human decision.
 Actual cost was **not measured** during this project. Do not interpret
 this as zero cost.
 
-  -----------------------------------------------------------------------
-  Service                 Usage                   Project-specific cost
-  ----------------------- ----------------------- -----------------------
-  Google Gemini           Draft generation and    Not measured
-                          possible rewrite calls  
+---
 
-  Cloudflare Workers AI   Image generation        Not measured
+Service Usage Project-specific cost
 
-  Google Sheets           Draft, approval, and    Not measured
-                          test records            
+---
 
-  Google Drive            Image storage           Not measured
+Google Gemini Draft generation and Not measured
+possible rewrite calls
 
-  n8n                     Workflow                Depends on hosting plan
-                          execution/hosting       
-  -----------------------------------------------------------------------
+Cloudflare Workers AI Image generation Not measured
+
+Google Sheets Draft, approval, and Not measured
+test records
+
+Google Drive Image storage Not measured
+
+n8n Workflow Depends on hosting plan
+execution/hosting
+
+---
 
 To calculate a reliable cost per run, record actual Gemini token usage,
 image-generation usage, and the provider prices applicable on the date
@@ -306,17 +320,16 @@ of the run.
 5.  Make reviewer feedback and rewrite history easier to audit.
 6.  Run a final secret scan on workflow exports and the repository.
 
-
 ## Submission checklist
 
--   [ ] GitHub repository link is accessible to the reviewer.
--   [ ] Sanitized n8n workflow exports are included.
--   [ ] README contains all eight required sections.
--   [ ] Two-minute demo link is added.
--   [ ] Evaluation report is included.
--   [ ] No API keys, tokens, or passwords are committed.
--   [ ] Demo shows the human approval step.
--   [ ] README evaluation figures match the attached report.
+- [ ] GitHub repository link is accessible to the reviewer.
+- [ ] Sanitized n8n workflow exports are included.
+- [ ] README contains all eight required sections.
+- [ ] Two-minute demo link is added.
+- [ ] Evaluation report is included.
+- [ ] No API keys, tokens, or passwords are committed.
+- [ ] Demo shows the human approval step.
+- [ ] README evaluation figures match the attached report.
 
 ## Project status
 
@@ -325,5 +338,6 @@ have been approved, and the 30 posts completed the four-criterion
 evaluation with a reported 100% pass rate. The detailed evaluation
 report is provided separately.
 
-**GitHub repository:** `https://github.com/iftikharalideveloper/Project-01-AI-Social-Media-Agent.git`\
-**Demo video:** `https://drive.google.com/file/d/1Zv4oaZwecM_h40YMxfRq3zxvbK7VL7yp/view?usp=sharing`
+**GitHub Repository:** [View Project on GitHub](https://github.com/iftikharalideveloper/Project-01-AI-Social-Media-Agent.git)
+
+**Demo Video:** [Watch the 2-Minute Demo](https://drive.google.com/file/d/1Zv4oaZwecM_h40YMxfRq3zxvbK7VL7yp/view?usp=sharing)
